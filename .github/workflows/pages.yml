@@ -1,0 +1,36 @@
+# Deploys web/dist/index.html to GitHub Pages on every push to main.
+# It deploys the committed file, so rebuild it with web/build_web.sh and
+# commit web/dist/ whenever src/, include/, banks/ or web/ change.
+# One-time repo setup: Settings -> Pages -> Source: "GitHub Actions".
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# don't cancel a deploy that's already running
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stage the site
+        run: mkdir _site && cp web/dist/index.html _site/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

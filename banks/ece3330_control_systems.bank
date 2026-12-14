@@ -1,0 +1,183 @@
+# ECE 3330A -- Control Systems (Year 3, Term A)
+#
+# Format and weights: see the header of ece2277_digital_logic.bank.
+
+course ECE3330 | Control Systems
+
+prompt cs-stability | Name a test or criterion for checking stability.
+note Routh-Hurwitz counts the right-half-plane poles from the characteristic polynomial's coefficients, without solving for the roots.
+answer 30 | Routh-Hurwitz criterion | routh hurwitz | routh | routh array | routh table
+answer 18 | Nyquist criterion | nyquist | nyquist stability criterion
+answer 12 | root locus
+answer 10 | Bode (gain and phase margins) | bode | bode plot | gain margin | phase margin | bode criterion
+answer 12 | pole locations | poles in the left half plane | left half plane poles | pole location | lhp poles
+answer 5 | Lyapunov | lyapunov stability | lyapunov's direct method | lyapunov function | lyapunov's second method
+answer 3 | Jury test | jury | jury stability criterion | jury table
+answer 2 | Hurwitz criterion | hurwitz | hurwitz determinants
+answer 4 | BIBO stability | BIBO | bounded input bounded output
+answer 2 | Nichols chart | nichols
+answer 2 | eigenvalues of A | eigenvalues | eigenvalue test
+answer 1 | Kharitonov's theorem | kharitonov
+answer 1 | circle criterion
+answer 1 | Popov criterion | popov
+
+prompt cs-controller | Name a type of controller or compensator.
+note Integral action removes steady-state error to a step; derivative action adds damping (phase lead) but amplifies noise.
+answer 30 | PID | PID controller | proportional integral derivative | three term controller
+answer 8 | P | P controller | proportional | proportional controller | proportional control
+answer 12 | PI | PI controller | proportional integral
+answer 6 | PD | PD controller | proportional derivative
+answer 2 | integral controller | I controller | integral control
+answer 10 | lead compensator | lead | phase lead | lead controller | phase-lead compensator
+answer 7 | lag compensator | lag | phase lag | lag controller | phase-lag compensator
+answer 5 | lead-lag compensator | lead lag | lag-lead | lead-lag controller
+answer 3 | on-off control | bang-bang | on off | bang bang control | hysteresis controller
+answer 4 | state feedback | full state feedback | pole placement controller
+answer 3 | LQR | linear quadratic regulator | optimal control
+answer 2 | MPC | model predictive control
+answer 2 | feedforward | feed forward control | feedforward control
+answer 1 | cascade control | cascade
+answer 1 | observer-based controller | LQG | observer based control
+answer 1 | Smith predictor
+answer 1 | H-infinity | h infinity control | robust control
+answer 1 | adaptive control | MRAC
+answer 1 | fuzzy logic controller | fuzzy control | fuzzy
+
+prompt cs-step-specs | Name a parameter or spec that describes a second-order step response.
+note For the standard second-order system, %OS = 100 * exp(-zeta * pi / sqrt(1 - zeta^2)) and the 2% settling time is about 4 / (zeta * wn).
+answer 22 | percent overshoot | overshoot | maximum overshoot | peak overshoot | max overshoot | %OS
+answer 18 | settling time | ts
+answer 16 | rise time | tr
+answer 10 | peak time | tp
+answer 14 | damping ratio | zeta | damping factor | ζ
+answer 8 | natural frequency | undamped natural frequency | wn | omega n | ωn
+answer 6 | steady-state error | ess | sse
+answer 2 | damped frequency | damped natural frequency | wd | ringing frequency | ωd
+answer 2 | delay time | td
+answer 1 | final value | steady-state value
+answer 1 | peak value | peak response
+answer 1 | decay ratio | logarithmic decrement | log decrement
+answer 1 | time constant | tau
+
+prompt cs-plots | Name a plot or chart used to analyze or design control systems.
+note A Bode plot shows magnitude (dB) and phase against log frequency; the gain and phase margins can be read straight off it.
+answer 30 | Bode plot | bode | bode diagram
+answer 16 | Nyquist plot | nyquist | nyquist diagram
+answer 22 | root locus | root locus plot
+answer 4 | Nichols chart | nichols | nichols plot
+answer 8 | pole-zero map | pole zero plot | pz map | pole-zero diagram | s-plane plot
+answer 6 | step response plot | step response | time response plot
+answer 3 | polar plot
+answer 5 | block diagram
+answer 3 | signal flow graph | SFG
+answer 1 | impulse response plot | impulse response
+answer 1 | M and N circles | M circles | N circles | constant M circles
+answer 1 | phase portrait | phase plane plot | phase plane
+
+prompt cs-freq-specs | Name a frequency-response specification or stability margin.
+note Phase margin is how much extra phase lag at the gain-crossover frequency would push the loop to instability.
+answer 26 | phase margin | PM
+answer 24 | gain margin | GM
+answer 16 | bandwidth | closed-loop bandwidth | BW | 3 dB bandwidth
+answer 8 | gain crossover frequency | crossover frequency | gain crossover | wgc
+answer 5 | phase crossover frequency | phase crossover | wpc
+answer 5 | resonant peak | Mr | peak magnitude | resonance peak
+answer 4 | resonant frequency | wr | resonance frequency
+answer 4 | cutoff frequency | corner frequency | break frequency | cutoff
+answer 3 | DC gain | low frequency gain | steady-state gain
+answer 2 | roll-off rate | roll-off | rolloff | dB per decade
+answer 1 | delay margin | time delay margin
+answer 1 | sensitivity peak | Ms | peak sensitivity | maximum sensitivity
+
+prompt cs-laplace | Name a property or theorem of the Laplace transform.
+note Final value theorem: y(inf) = lim s->0 of sY(s), but only if every pole of sY(s) is in the open left half-plane.
+answer 26 | final value theorem | FVT | final value
+answer 12 | initial value theorem | IVT | initial value
+answer 14 | linearity | superposition | linear
+answer 8 | time shifting | time shift | time delay | second shifting theorem
+answer 6 | frequency shifting | frequency shift | s-shift | first shifting theorem | multiplication by an exponential
+answer 10 | differentiation | time differentiation | derivative property | differentiation in time
+answer 6 | integration | time integration | integral property
+answer 8 | convolution | convolution theorem
+answer 3 | time scaling | scaling | scaling property
+answer 2 | frequency differentiation | multiplication by t | s-domain differentiation
+answer 1 | frequency integration | division by t | s-domain integration
+answer 1 | periodic function property | periodic functions | periodicity
+
+prompt cs-models | Name a way to represent or model a linear time-invariant (LTI) system.
+note A transfer function only captures input-output behaviour with zero initial conditions; a state-space model also keeps the internal states.
+answer 32 | transfer function | TF | G(s)
+answer 18 | state-space model | state space | state-space representation | state equations | ABCD matrices
+answer 12 | block diagram
+answer 12 | differential equation | ODE | differential equations
+answer 5 | signal flow graph | SFG | signal-flow diagram
+answer 4 | zero-pole-gain form | zpk | pole-zero form | factored form
+answer 5 | impulse response | h(t)
+answer 5 | frequency response
+answer 2 | step response
+answer 1 | difference equation
+answer 1 | bond graph
+
+prompt cs-classification | Name a way to classify a system's stability or damping.
+note For a second-order system: zeta = 0 undamped, 0 < zeta < 1 underdamped, zeta = 1 critically damped, zeta > 1 overdamped.
+answer 24 | underdamped | under damped
+answer 16 | overdamped | over damped
+answer 16 | critically damped | critical damping
+answer 8 | undamped | no damping | zero damping
+answer 10 | stable
+answer 10 | unstable
+answer 8 | marginally stable | marginal stability | critically stable
+answer 4 | BIBO stable | BIBO | bounded input bounded output stable
+answer 2 | asymptotically stable | asymptotic stability
+answer 1 | negatively damped | negative damping
+answer 1 | conditionally stable | conditional stability
+
+prompt cs-inputs | Name a standard test input signal.
+note Steady-state error to a step, ramp and parabola is set by the position (Kp), velocity (Kv) and acceleration (Ka) error constants.
+answer 34 | step | unit step | step input | heaviside | step function
+answer 18 | ramp | unit ramp | ramp input
+answer 20 | impulse | unit impulse | dirac delta | delta function | impulse input
+answer 8 | parabolic | parabola | unit parabolic | acceleration input | parabolic input
+answer 10 | sinusoid | sine wave | sinusoidal input | sine | cosine | sinusoidal
+answer 3 | square wave | pulse train
+answer 2 | white noise | random noise | noise
+answer 1 | PRBS | pseudo random binary sequence | pseudorandom binary sequence
+answer 1 | chirp | frequency sweep | swept sine
+answer 2 | pulse | rectangular pulse
+answer 1 | doublet | unit doublet
+
+prompt cs-root-locus | Name a rule or feature used when sketching a root locus.
+note Asymptote angles are (2k + 1) * 180 / (n - m) degrees, and they meet at the centroid (sum of poles - sum of zeros) / (n - m).
+answer 18 | asymptotes | asymptote | asymptote angles
+answer 10 | centroid | asymptote centroid | centroid of asymptotes | asymptote intersection
+answer 16 | breakaway point | breakaway | break-away point
+answer 8 | break-in point | break-in | entry point
+answer 10 | angle of departure | departure angle
+answer 7 | angle of arrival | arrival angle
+answer 8 | imaginary axis crossing | jw axis crossing | imaginary axis intercept | jw crossing
+answer 9 | real-axis segments | real axis rule | real axis loci | real axis segment
+answer 5 | angle condition | angle criterion | phase condition | 180 degree rule
+answer 4 | magnitude condition | magnitude criterion | gain condition
+answer 3 | number of branches | branches | number of loci
+answer 2 | starts at poles, ends at zeros | open-loop poles | starting points | end points
+answer 1 | symmetry about the real axis | symmetry | symmetric about real axis
+
+prompt cs-state-space | Name a state-space concept or technique.
+note A system is controllable exactly when the controllability matrix [B AB ... A^(n-1)B] has full rank n.
+answer 20 | controllability | controllable
+answer 16 | observability | observable
+answer 10 | eigenvalues | eigenvalues of A
+answer 12 | pole placement | pole assignment | eigenvalue assignment
+answer 8 | state observer | observer | Luenberger observer | state estimator | estimator
+answer 5 | Ackermann's formula | ackermann
+answer 6 | state transition matrix | matrix exponential | e^At | fundamental matrix
+answer 5 | controllable canonical form | controller canonical form | phase variable form | CCF
+answer 3 | observable canonical form | observer canonical form | OCF
+answer 2 | diagonal canonical form | modal form | diagonal form
+answer 1 | Jordan canonical form | jordan form
+answer 3 | Kalman filter
+answer 3 | LQR | linear quadratic regulator
+answer 2 | controllability matrix | kalman rank test | rank test
+answer 2 | similarity transformation | state transformation | change of basis
+answer 1 | separation principle
+answer 3 | full state feedback | state feedback | u = -Kx

@@ -1,0 +1,152 @@
+# ECE 2231B -- Introduction to Electronics (Year 2, Term B)
+#
+# Format and weights: see the header of ece2277_digital_logic.bank.
+
+course ECE2231 | Introduction to Electronics
+
+prompt el-diodes | Name a type of diode.
+note A zener is built to work in reverse breakdown, holding a nearly constant voltage; that's what makes it a simple regulator.
+answer 18 | rectifier diode | rectifier | pn junction diode | p-n junction diode
+answer 22 | Zener diode | zener
+answer 22 | LED | light emitting diode
+answer 10 | Schottky diode | schottky | schottky barrier diode
+answer 8 | photodiode
+answer 4 | varactor | varicap | varactor diode
+answer 3 | tunnel diode | esaki diode
+answer 3 | laser diode
+answer 2 | PIN diode
+answer 2 | TVS diode | transient voltage suppressor | avalanche diode
+answer 4 | small-signal diode | signal diode | 1N4148
+answer 1 | Gunn diode
+
+prompt el-diode-circuits | Name a diode circuit or application.
+note A clipper cuts off part of a waveform; a clamper shifts the whole waveform up or down without changing its shape.
+answer 20 | half-wave rectifier | half-wave
+answer 14 | full-wave rectifier | full-wave | center-tapped rectifier
+answer 16 | bridge rectifier | full-wave bridge | diode bridge
+answer 8 | clipper | limiter | clipping circuit
+answer 6 | clamper | clamping circuit | DC restorer
+answer 8 | zener regulator | voltage regulator | shunt regulator
+answer 6 | peak detector | envelope detector
+answer 4 | voltage doubler | voltage multiplier
+answer 3 | reverse polarity protection | polarity protection
+answer 4 | flyback diode | freewheeling diode | snubber diode
+answer 2 | diode logic | diode AND gate | diode OR gate
+
+prompt el-bjt-regions | Name an operating region or mode of a BJT.
+note Forward-active: BE junction forward-biased, BC reverse-biased. Saturation: both forward-biased. Cutoff: both reverse-biased.
+answer 24 | forward active | active | active region | linear region
+answer 24 | saturation | saturation region | saturated
+answer 22 | cutoff | cut-off | cutoff region
+answer 8 | reverse active | inverse active | reverse active region
+answer 6 | breakdown | avalanche breakdown
+answer 2 | quasi-saturation
+answer 1 | punch-through | reach-through
+
+prompt el-mosfet | Name a term from MOSFET operation.
+note In saturation an NMOS carries I_D = ½ k'n (W/L)(V_GS − V_t)²; the channel is pinched off at the drain end.
+answer 22 | threshold voltage | Vth | Vt
+answer 14 | triode region | triode | ohmic region
+answer 14 | saturation region | saturation
+answer 8 | cutoff
+answer 3 | subthreshold region | weak inversion | subthreshold
+answer 6 | channel | inversion layer | inversion
+answer 8 | transconductance | gm
+answer 6 | channel-length modulation | lambda | CLM
+answer 4 | body effect | back-gate effect
+answer 4 | gate oxide | oxide
+answer 6 | pinch-off | pinchoff
+answer 5 | overdrive voltage | Vov | effective voltage
+answer 4 | enhancement mode | enhancement
+answer 3 | depletion mode | depletion
+answer 2 | drain current | Id
+
+prompt el-amp-configs | Name a single-transistor amplifier configuration.
+note An emitter follower (common collector) has a voltage gain just under 1, but high input and low output resistance: a buffer.
+answer 24 | common emitter | CE
+answer 14 | common collector | emitter follower | CC
+answer 10 | common base | CB
+answer 18 | common source | CS
+answer 8 | common drain | source follower | CD
+answer 6 | common gate | CG
+answer 4 | cascode
+answer 5 | differential pair | differential amplifier | long-tailed pair | diff pair
+answer 4 | Darlington pair | darlington
+answer 3 | push-pull | complementary push-pull
+
+prompt el-amp-params | Name a parameter used to describe an amplifier.
+note Gain-bandwidth product is roughly constant for an op amp: trade gain for bandwidth along a -20 dB/decade line.
+answer 20 | gain | voltage gain | Av
+answer 14 | input resistance | input impedance | Rin
+answer 12 | output resistance | output impedance | Rout
+answer 12 | bandwidth
+answer 6 | current gain | Ai
+answer 4 | power gain
+answer 6 | gain-bandwidth product | GBW | GBP | unity-gain frequency
+answer 6 | CMRR | common mode rejection ratio
+answer 5 | slew rate
+answer 4 | distortion | THD | total harmonic distortion
+answer 3 | noise figure
+answer 3 | efficiency
+answer 2 | input offset voltage | offset voltage
+answer 1 | PSRR | power supply rejection ratio
+
+prompt el-amp-classes | Name a power amplifier class.
+note Class A conducts the whole cycle (at best 25% efficient with a resistive load), class B half of it (at best 78.5%), class AB a little more than half.
+answer 26 | Class A
+answer 20 | Class B
+answer 22 | Class AB
+answer 10 | Class C
+answer 14 | Class D | switching amplifier
+answer 3 | Class E
+answer 2 | Class F
+answer 2 | Class G
+answer 1 | Class H
+
+prompt el-bjt-params | Name a BJT parameter or small-signal quantity.
+note In the hybrid-π model g_m = I_C / V_T and r_π = β / g_m; at room temperature V_T is about 25 mV.
+answer 24 | beta | β | hFE | common emitter current gain
+answer 10 | alpha | α | common base current gain
+answer 12 | transconductance | gm
+answer 8 | r pi | rπ | rpi
+answer 8 | Early voltage | VA | early effect
+answer 4 | output resistance | ro
+answer 10 | VBE | base-emitter voltage
+answer 5 | saturation current | IS | reverse saturation current
+answer 8 | thermal voltage | VT | kT/q
+answer 5 | VCE(sat) | collector-emitter saturation voltage
+answer 4 | collector current | Ic
+
+prompt el-semiconductor | Name a semiconductor physics term.
+note Doping silicon with a group V element (like phosphorus) gives extra electrons: n-type. Group III (like boron) gives holes: p-type.
+answer 18 | doping | dopant
+answer 12 | n-type
+answer 12 | p-type
+answer 14 | depletion region | depletion layer | space charge region
+answer 8 | holes | hole
+answer 6 | electrons | free electrons
+answer 8 | band gap | bandgap | energy gap
+answer 10 | pn junction | p-n junction | junction
+answer 6 | diffusion | diffusion current
+answer 5 | drift | drift current
+answer 4 | intrinsic | intrinsic semiconductor
+answer 3 | extrinsic
+answer 3 | Fermi level
+answer 4 | built-in potential | barrier potential | built-in voltage
+answer 3 | recombination
+answer 3 | majority carriers
+answer 2 | minority carriers
+
+prompt el-power-supply | Name a part or quantity of a linear DC power supply.
+note A 7805 needs its input a couple of volts above 5 V (its dropout); an LDO regulator gets by with a few hundred millivolts.
+answer 22 | transformer
+answer 22 | rectifier | bridge rectifier | diodes
+answer 18 | filter capacitor | smoothing capacitor | reservoir capacitor | filter | capacitor
+answer 18 | voltage regulator | regulator | 7805 | LM317
+answer 8 | ripple | ripple voltage
+answer 4 | fuse
+answer 2 | bleeder resistor
+answer 3 | heat sink | heatsink
+answer 3 | load
+answer 2 | LDO | low dropout regulator
+answer 2 | dropout voltage | dropout

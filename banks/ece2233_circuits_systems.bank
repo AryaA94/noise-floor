@@ -1,0 +1,145 @@
+# ECE 2233B -- Circuits and Systems (Year 2, Term B)
+#
+# Format and weights: see the header of ece2277_digital_logic.bank.
+
+course ECE2233 | Circuits and Systems
+
+prompt cas-ac | Name a term from AC (sinusoidal steady-state) circuit analysis.
+note In the phasor domain a capacitor's impedance is 1/(jωC) and an inductor's is jωL, so AC circuits solve like DC ones with complex numbers.
+answer 24 | phasor
+answer 22 | impedance
+answer 10 | reactance | capacitive reactance | inductive reactance
+answer 6 | admittance
+answer 3 | susceptance
+answer 10 | RMS | root mean square | effective value
+answer 8 | phase angle | phase | phase shift
+answer 4 | angular frequency | omega
+answer 6 | power factor | pf
+answer 4 | complex power
+answer 2 | conductance
+answer 1 | leading or lagging | leading | lagging
+
+prompt cas-filters | Name a type of filter.
+note A Butterworth response is maximally flat in the passband; Chebyshev trades passband ripple for a steeper roll-off.
+answer 26 | low-pass | lowpass | LPF | low-pass filter
+answer 20 | high-pass | highpass | HPF | high-pass filter
+answer 16 | band-pass | bandpass | BPF | band-pass filter
+answer 8 | band-stop | bandstop | notch | notch filter | band-reject | BSF
+answer 3 | all-pass | allpass | all-pass filter
+answer 7 | Butterworth
+answer 5 | Chebyshev
+answer 3 | Bessel
+answer 2 | elliptic | Cauer
+answer 3 | Sallen-Key
+answer 4 | RC filter | passive filter | passive RC filter
+answer 3 | active filter
+answer 1 | comb filter
+
+prompt cas-resonance | Name a term related to resonance in RLC circuits.
+note At resonance a series RLC's impedance is purely resistive and at its minimum; bandwidth = f0 / Q.
+answer 24 | resonant frequency | resonance frequency | f0 | w0
+answer 16 | quality factor | Q | Q factor
+answer 14 | bandwidth | BW
+answer 8 | half-power frequencies | half power points | cutoff frequencies | 3 dB points
+answer 7 | series resonance
+answer 6 | parallel resonance | tank circuit
+answer 4 | damping | damping ratio
+answer 4 | selectivity
+answer 2 | purely resistive impedance | minimum impedance | unity power factor
+answer 1 | anti-resonance | antiresonance
+
+prompt cas-s-domain | Name a tool for analyzing circuits in the s-domain.
+note In the s-domain a capacitor with initial voltage V0 becomes an impedance 1/(sC) in series with a source V0/s.
+answer 24 | Laplace transform | laplace
+answer 18 | transfer function | H(s)
+answer 8 | s-domain impedance | impedance in s | s-domain model
+answer 10 | poles and zeros | poles | zeros | pole-zero plot
+answer 10 | partial fraction expansion | partial fractions | residues
+answer 8 | inverse Laplace transform | inverse laplace
+answer 4 | initial value theorem
+answer 5 | final value theorem
+answer 4 | convolution
+answer 5 | impulse response | h(t)
+answer 4 | Bode plot
+answer 2 | initial-condition sources | initial condition models
+
+prompt cas-two-port | Name a set of two-port network parameters.
+note h-parameters mix impedance, admittance and dimensionless gains, which is why they suit transistor models.
+answer 20 | z-parameters | impedance parameters | open-circuit impedance parameters
+answer 18 | y-parameters | admittance parameters | short-circuit admittance parameters
+answer 18 | h-parameters | hybrid parameters
+answer 6 | g-parameters | inverse hybrid parameters
+answer 10 | ABCD parameters | transmission parameters | t-parameters | ABCD | chain parameters
+answer 3 | inverse transmission parameters | b-parameters
+answer 6 | s-parameters | scattering parameters
+
+prompt cas-ac-power | Name a type of AC power or a power-related term.
+note Complex power S = P + jQ; |S| is apparent power in VA, and power factor = P / |S|.
+answer 20 | real power | average power | active power | P
+answer 16 | reactive power | Q | VAR | vars
+answer 14 | apparent power | S | VA | volt-amperes
+answer 10 | complex power
+answer 14 | power factor | pf | cos phi
+answer 6 | power factor correction | pf correction
+answer 5 | instantaneous power
+answer 5 | power triangle
+answer 3 | conjugate matching | maximum average power transfer | conjugate match
+answer 3 | lagging power factor
+answer 2 | leading power factor
+
+prompt cas-signals | Name a standard signal or function used in circuits and systems.
+note The unit impulse is the derivative of the unit step, and the unit step is the derivative of the unit ramp.
+answer 24 | unit step | step | heaviside
+answer 18 | impulse | dirac delta | unit impulse | delta function
+answer 10 | ramp | unit ramp
+answer 16 | sinusoid | sine | cosine | sine wave
+answer 10 | exponential | decaying exponential | complex exponential
+answer 5 | square wave
+answer 3 | sawtooth | sawtooth wave
+answer 3 | triangle wave | triangular wave
+answer 4 | rectangular pulse | pulse | rect
+answer 2 | sinc | sinc function
+answer 3 | damped sinusoid | damped sine
+
+prompt cas-coupled | Name a term related to magnetically coupled circuits or transformers.
+note For an ideal transformer, V2/V1 = N2/N1 and I2/I1 = N1/N2, so a load Z_L looks like Z_L (N1/N2)^2 from the primary.
+answer 22 | mutual inductance | M
+answer 18 | turns ratio | n
+answer 12 | ideal transformer
+answer 10 | dot convention | dot notation | dots
+answer 8 | coupling coefficient | k
+answer 6 | self-inductance
+answer 4 | step-up transformer | step up
+answer 4 | step-down transformer | step down
+answer 5 | reflected impedance | referred impedance | impedance reflection
+answer 2 | linear transformer | air-core transformer
+answer 2 | leakage inductance
+answer 1 | autotransformer
+
+prompt cas-bode | Name a feature of a Bode plot.
+note Each real pole adds -20 dB/decade to the magnitude slope and -90° of phase spread over about two decades around it.
+answer 18 | corner frequency | break frequency | cutoff frequency
+answer 10 | slope | roll-off | rolloff | 20 dB per decade
+answer 12 | magnitude plot | magnitude | gain plot
+answer 12 | phase plot | phase
+answer 8 | decibels | dB
+answer 6 | logarithmic frequency axis | log scale | log frequency | decade
+answer 8 | straight-line asymptotes | asymptote | asymptotic approximation | straight line approximation
+answer 6 | pole
+answer 5 | zero
+answer 6 | -3 dB point | half power point
+answer 4 | DC gain | low-frequency gain
+answer 3 | resonant peak | peaking
+
+prompt cas-responses | Name a type of circuit or system response.
+note Complete response = zero-input response (from initial conditions) + zero-state response (from the input).
+answer 16 | natural response | source-free response
+answer 12 | forced response | particular response
+answer 12 | transient response | transient
+answer 14 | steady-state response | steady state
+answer 8 | zero-input response | ZIR
+answer 8 | zero-state response | ZSR
+answer 6 | complete response | total response
+answer 8 | impulse response
+answer 8 | step response
+answer 6 | frequency response

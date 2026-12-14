@@ -1,0 +1,191 @@
+# ECE 2277A -- Digital Logic Systems (Year 2, Term A)
+#
+# Format: see game/README.md. Weights are hand-estimated popularity
+# priors (roughly "out of 100 classmates, how many would say this?"),
+# and real answer counts take over from them as people play
+# (game/DESIGN_DECISIONS.md #3). Aliases are matched after normalizing
+# case, punctuation and spacing, so "K-map" also covers "k map".
+
+course ECE2277 | Digital Logic Systems
+
+prompt dl-gate | Name a logic gate.
+note NAND and NOR are "universal": either one on its own can build every other gate.
+answer 26 | AND | and gate
+answer 16 | OR | or gate
+answer 10 | NOT | inverter | not gate
+answer 20 | NAND | nand gate
+answer 8 | NOR | nor gate
+answer 14 | XOR | exclusive or | xor gate | eor
+answer 4 | XNOR | exclusive nor | xnor gate | equivalence gate
+answer 1 | buffer | buffer gate
+answer 1 | tri-state buffer | tristate buffer | three state buffer | tristate
+
+prompt dl-flipflop | Name a type of flip-flop or latch.
+note A latch is level-sensitive (transparent while enabled); a flip-flop is edge-triggered (samples only on a clock edge).
+answer 34 | D flip-flop | D | D type | D type flip-flop | data flip-flop | delay flip-flop | DFF
+answer 24 | JK flip-flop | JK | JKFF
+answer 12 | T flip-flop | T | toggle flip-flop | T type flip-flop | toggle
+answer 12 | SR latch | S-R latch | RS latch | set-reset latch | SR
+answer 6 | SR flip-flop | RS flip-flop | S-R flip-flop | clocked SR flip-flop | set-reset flip-flop
+answer 7 | D latch | gated D latch | transparent latch | data latch
+answer 3 | gated SR latch | clocked SR latch | gated RS latch | SR latch with enable
+answer 2 | master-slave flip-flop | master slave | master-slave JK flip-flop | master-slave D flip-flop
+
+prompt dl-combinational | Name a combinational logic building block (one with no memory).
+note A combinational circuit's outputs depend only on its present inputs. Add memory and it becomes sequential.
+answer 24 | multiplexer | mux | data selector
+answer 7 | demultiplexer | demux | data distributor
+answer 14 | decoder | binary decoder | line decoder
+answer 6 | encoder | binary encoder
+answer 3 | priority encoder
+answer 10 | half adder
+answer 16 | full adder | adder
+answer 4 | ripple-carry adder | RCA
+answer 3 | carry-lookahead adder | carry look-ahead adder | CLA | lookahead adder
+answer 4 | comparator | magnitude comparator | digital comparator
+answer 2 | parity generator | parity checker | parity circuit
+answer 3 | subtractor | half subtractor | full subtractor
+answer 2 | ALU | arithmetic logic unit
+answer 2 | seven-segment decoder | 7-segment decoder | BCD to 7-segment decoder | seven segment display decoder
+answer 1 | barrel shifter | shifter
+answer 1 | code converter
+
+prompt dl-sequential | Name a sequential circuit built from flip-flops.
+note A ring counter with n flip-flops cycles through n states; a Johnson (twisted-ring) counter gets 2n from the same flip-flops.
+answer 26 | counter | binary counter
+answer 6 | ripple counter | asynchronous counter
+answer 7 | synchronous counter
+answer 4 | up/down counter | updown counter | up counter | down counter
+answer 22 | shift register | universal shift register | SIPO | PISO | SISO | PIPO
+answer 10 | register | parallel register | storage register | data register
+answer 4 | ring counter
+answer 3 | Johnson counter | twisted ring counter | switch-tail ring counter
+answer 3 | decade counter | BCD counter | mod-10 counter
+answer 12 | finite state machine | FSM | state machine | Moore machine | Mealy machine
+answer 2 | LFSR | linear feedback shift register
+answer 1 | frequency divider | clock divider
+answer 1 | register file
+
+prompt dl-numbers | Name a number system or binary code.
+note Gray code changes exactly one bit between consecutive values, which avoids glitches in position encoders and counters.
+answer 22 | binary | base 2 | unsigned binary
+answer 20 | hexadecimal | hex | base 16
+answer 8 | octal | base 8
+answer 8 | decimal | base 10
+answer 14 | two's complement | 2's complement
+answer 4 | one's complement | 1's complement
+answer 3 | sign-magnitude | sign and magnitude | signed magnitude
+answer 8 | BCD | binary coded decimal | 8421 code
+answer 7 | Gray code | gray | reflected binary code
+answer 2 | excess-3 | excess 3 code | XS-3 | XS3
+answer 2 | ASCII
+answer 1 | IEEE 754 floating point | floating point | IEEE 754
+answer 1 | one-hot | one hot code | one-hot encoding
+answer 1 | Hamming code | hamming
+
+prompt dl-boolean-law | Name a law or theorem of Boolean algebra.
+note De Morgan: (AB)' = A' + B' and (A + B)' = A'B'. Break the bar, change the sign.
+answer 30 | De Morgan's theorem | de morgan | demorgan | de morgans law | demorgans theorem | demorgans law
+answer 14 | distributive law | distributive | distributive property
+answer 12 | commutative law | commutative
+answer 10 | associative law | associative
+answer 6 | absorption law | absorption | absorption theorem
+answer 5 | idempotent law | idempotent | idempotence
+answer 5 | identity law | identity | identity element
+answer 4 | complement law | complement | complementation | inverse law
+answer 3 | involution | double negation | double complement | involution law
+answer 3 | consensus theorem | consensus
+answer 3 | duality principle | duality | principle of duality
+answer 2 | null law | domination law | annihilation law | dominance law | null element
+answer 2 | Shannon expansion | Shannon's expansion theorem | Shannon decomposition | Boole's expansion theorem
+answer 1 | uniting theorem | combining theorem | adjacency theorem | logical adjacency
+
+prompt dl-minimize | Name a method or term used to simplify Boolean functions.
+note Neighbouring K-map cells (wrapping around the edges) differ in exactly one variable, so grouping adjacent 1s eliminates variables.
+answer 30 | Karnaugh map | K-map | kmap | karnaugh
+answer 10 | Quine-McCluskey | QM method | tabulation method | quine
+answer 10 | prime implicant
+answer 6 | essential prime implicant | EPI
+answer 10 | minterm
+answer 6 | maxterm
+answer 7 | don't care | don't care condition | dont cares
+answer 9 | sum of products | SOP
+answer 6 | product of sums | POS
+answer 1 | Petrick's method | petrick
+answer 1 | Espresso | espresso heuristic
+answer 2 | implicant
+answer 2 | canonical form | canonical sum | standard form | canonical SOP
+answer 3 | Boolean algebra | algebraic simplification | algebraic manipulation
+
+prompt dl-timing | Name a timing parameter or timing problem in digital circuits.
+note Setup time: data must be stable before the clock edge. Hold time: it must stay stable after it. Break either and you risk metastability.
+answer 26 | propagation delay | tpd | gate delay | propagation time
+answer 14 | setup time | tsu | set-up time
+answer 10 | hold time | th
+answer 8 | clock skew | skew
+answer 4 | clock-to-Q delay | clk-to-q | clock to output delay | tcq
+answer 8 | glitch
+answer 6 | hazard | static hazard | dynamic hazard | static-1 hazard | static-0 hazard
+answer 6 | metastability | metastable
+answer 5 | race condition | race | race around condition
+answer 4 | rise time
+answer 3 | fall time
+answer 2 | contamination delay | tcd | minimum delay
+answer 2 | clock jitter | jitter
+answer 2 | maximum clock frequency | fmax | max clock frequency | clock period
+answer 2 | critical path | critical path delay
+answer 1 | slack | timing slack
+
+prompt dl-technology | Name a logic family or programmable logic device.
+note A CMOS gate draws almost no current while idle; its power goes mostly to switching, roughly proportional to C * V^2 * f.
+answer 28 | CMOS | complementary metal oxide semiconductor
+answer 22 | TTL | transistor-transistor logic
+answer 5 | ECL | emitter coupled logic
+answer 4 | NMOS | nmos logic
+answer 1 | PMOS | pmos logic
+answer 3 | RTL | resistor transistor logic
+answer 3 | DTL | diode transistor logic
+answer 2 | BiCMOS
+answer 1 | I2L | integrated injection logic
+answer 18 | FPGA | field programmable gate array
+answer 3 | CPLD | complex programmable logic device
+answer 4 | PLA | programmable logic array
+answer 3 | PAL | programmable array logic
+answer 1 | GAL | generic array logic
+answer 1 | PROM | programmable read only memory | EPROM | ROM
+
+prompt dl-fsm | Name a concept or tool used when designing a finite state machine.
+note A Moore machine's outputs depend only on its state; a Mealy machine's depend on the state and the current inputs.
+answer 24 | state diagram | state transition diagram | state graph
+answer 14 | state table | state transition table | transition table | next state table
+answer 16 | Moore machine | moore
+answer 12 | Mealy machine | mealy
+answer 5 | state assignment | state encoding
+answer 4 | one-hot encoding | one hot | one-hot state assignment
+answer 4 | state minimization | state reduction
+answer 5 | excitation table | flip-flop excitation table | excitation equations
+answer 4 | next-state logic | next state equations | next-state function
+answer 2 | ASM chart | algorithmic state machine chart | ASM
+answer 2 | reset state | initial state | start state
+answer 2 | output logic | output equations
+answer 1 | implication table | implication chart
+answer 1 | state equivalence | equivalent states
+
+prompt dl-electrical | Name an electrical characteristic or spec of a logic gate.
+note Noise margins: NM_H = VOH(min) - VIH(min) and NM_L = VIL(max) - VOL(max).
+answer 24 | fan-out | fanout
+answer 10 | fan-in | fanin
+answer 16 | noise margin | noise immunity | NMH | NML
+answer 14 | propagation delay | tpd | gate delay
+answer 12 | power dissipation | power consumption | static power | dynamic power
+answer 3 | VOH | output high voltage
+answer 3 | VOL | output low voltage
+answer 3 | VIH | input high voltage
+answer 3 | VIL | input low voltage
+answer 3 | rise time
+answer 2 | fall time
+answer 3 | threshold voltage | switching threshold | VTH
+answer 3 | supply voltage | VCC | VDD
+answer 1 | input current | IIH | IIL
+answer 1 | output current | sink current | source current | IOH | IOL
+answer 1 | power-delay product | PDP | speed power product

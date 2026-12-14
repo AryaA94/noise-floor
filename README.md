@@ -211,3 +211,7 @@ web/dist/index.html         the built browser version (committed, deployed)
   reflects the whole friend group (today the board stores scores only).
 - A small server to share answer counts across a whole class instead of
   one browser or one `--stats` file.
+
+## Credits
+
+Built by Arya, with help from Claude.

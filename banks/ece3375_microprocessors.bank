@@ -1,0 +1,157 @@
+# ECE 3375B -- Microprocessors and Microcomputers (Year 3, Term B)
+#
+# Format and weights: see the header of ece2277_digital_logic.bank.
+
+course ECE3375 | Microprocessors and Microcomputers
+
+prompt mp-registers | Name a CPU register.
+note On ARM, a subroutine call (BL) saves the return address in the link register instead of pushing it on the stack.
+answer 24 | program counter | PC | instruction pointer | IP
+answer 18 | stack pointer | SP
+answer 12 | accumulator | ACC | A register
+answer 10 | status register | flags register | PSR | CPSR | condition code register | CCR
+answer 8 | instruction register | IR
+answer 8 | general-purpose register | GPR | R0
+answer 6 | link register | LR
+answer 4 | memory address register | MAR
+answer 3 | memory data register | MDR | MBR | memory buffer register
+answer 3 | index register | X register
+answer 2 | frame pointer | base pointer | BP | FP
+
+prompt mp-flags | Name a status flag in a processor.
+note Carry flags an unsigned overflow; the overflow (V) flag flags a signed one. 0x7F + 0x01 sets V but not C.
+answer 22 | zero flag | Z | zero
+answer 22 | carry flag | C | carry
+answer 16 | overflow flag | V | overflow | OF
+answer 14 | negative flag | N | sign flag | negative
+answer 6 | interrupt flag | interrupt enable | I
+answer 4 | half carry | auxiliary carry | H | AC
+answer 3 | parity flag | P | PF
+answer 1 | direction flag | DF
+
+prompt mp-addressing | Name an addressing mode.
+note Immediate mode puts the operand in the instruction itself (#5); direct mode puts the operand's address there.
+answer 22 | immediate
+answer 14 | direct | absolute
+answer 14 | register | register direct
+answer 10 | register indirect | indirect
+answer 10 | indexed | index
+answer 8 | PC-relative | relative
+answer 5 | base plus offset | base offset | displacement | based
+answer 5 | implied | implicit | inherent
+answer 4 | auto-increment | post-increment | autoincrement
+answer 2 | auto-decrement | pre-decrement | autodecrement
+answer 2 | memory indirect
+
+prompt mp-memory | Name a type of memory.
+note SRAM keeps each bit in a flip-flop (fast, no refresh); DRAM keeps it as charge on a capacitor that must be refreshed.
+answer 20 | RAM | random access memory
+answer 10 | ROM | read only memory
+answer 12 | SRAM | static RAM
+answer 12 | DRAM | dynamic RAM
+answer 14 | flash | flash memory
+answer 10 | EEPROM | E2PROM
+answer 4 | EPROM
+answer 8 | cache | cache memory | L1 cache
+answer 3 | registers | register file
+answer 3 | virtual memory
+answer 2 | PROM
+answer 1 | FRAM | ferroelectric RAM
+
+prompt mp-interrupts | Name a term related to interrupts.
+note Polling checks a device over and over; an interrupt lets the device tell the CPU, so the CPU can do other work meanwhile.
+answer 20 | ISR | interrupt service routine | interrupt handler
+answer 14 | interrupt vector | vector | vector table | interrupt vector table | IVT
+answer 10 | priority | interrupt priority
+answer 8 | NMI | non-maskable interrupt
+answer 8 | mask | interrupt mask | masking
+answer 6 | latency | interrupt latency
+answer 6 | nested interrupts | nesting
+answer 5 | context save | context switch | saving context
+answer 8 | polling
+answer 4 | edge-triggered | edge sensitive
+answer 3 | level-triggered | level sensitive
+answer 4 | interrupt flag | pending flag | IRQ flag
+answer 4 | IRQ | interrupt request
+answer 3 | return from interrupt | RTI | RETI | IRET
+
+prompt mp-buses | Name a bus or serial communication protocol.
+note I2C needs two wires (SDA, SCL) shared by many devices with addresses; SPI uses a separate chip-select line per device but runs faster.
+answer 22 | I2C | IIC | I²C | inter-integrated circuit
+answer 22 | SPI | serial peripheral interface
+answer 20 | UART | serial | RS-232 | USART
+answer 10 | USB | universal serial bus
+answer 8 | CAN | CAN bus | controller area network
+answer 3 | Ethernet
+answer 2 | 1-Wire | one wire
+answer 3 | JTAG
+answer 2 | PCIe | PCI express | PCI
+answer 2 | I2S | IIS
+answer 1 | LIN
+answer 1 | Modbus
+
+prompt mp-peripherals | Name a microcontroller peripheral.
+note A watchdog timer resets the chip unless the program "kicks" it regularly, so a hung program recovers on its own.
+answer 22 | GPIO | general purpose input output | IO ports
+answer 18 | timer | timer/counter | counter
+answer 16 | ADC | analog to digital converter
+answer 6 | DAC | digital to analog converter
+answer 10 | PWM | pulse width modulation
+answer 8 | UART | serial port | USART
+answer 5 | watchdog timer | watchdog | WDT
+answer 4 | DMA controller | DMA
+answer 3 | interrupt controller | NVIC | PIC
+answer 2 | RTC | real time clock
+answer 2 | analog comparator | comparator
+answer 3 | SPI or I2C controller | SPI | I2C
+
+prompt mp-instructions | Name a type of machine instruction.
+note A load/store architecture (like ARM) only touches memory with load and store; arithmetic works on registers.
+answer 18 | load | LDR | LD | LDA
+answer 16 | store | STR | ST | STA
+answer 10 | move | MOV
+answer 14 | add | addition
+answer 14 | branch | jump | JMP | B | goto
+answer 8 | compare | CMP
+answer 6 | subroutine call | call | BL | JSR | branch and link
+answer 5 | return | RET | RTS
+answer 4 | logical AND | AND | bitwise and
+answer 4 | shift | LSL | LSR | ASR
+answer 4 | push
+answer 3 | pop
+answer 2 | NOP | no operation
+answer 1 | halt | HLT | sleep | WFI
+
+prompt mp-architecture | Name a processor architecture concept.
+note Harvard architecture has separate instruction and data memories, so an instruction fetch and a data access can happen at once.
+answer 18 | von Neumann | von neumann architecture | princeton
+answer 14 | Harvard | harvard architecture
+answer 14 | RISC | reduced instruction set computer
+answer 10 | CISC | complex instruction set computer
+answer 10 | pipelining | pipeline | instruction pipeline
+answer 10 | fetch-decode-execute | fetch decode execute cycle | instruction cycle | fetch execute
+answer 8 | ALU | arithmetic logic unit
+answer 6 | control unit | CU
+answer 4 | cache
+answer 4 | ISA | instruction set architecture
+answer 3 | bus | system bus | data bus | address bus
+answer 3 | clock cycle | clock
+answer 3 | endianness | little endian | big endian
+answer 2 | branch prediction
+answer 1 | superscalar
+answer 1 | microcode
+
+prompt mp-data-units | Name a unit or quantity of digital data.
+note A KiB is 1,024 bytes (2^10); a kB is strictly 1,000. Memory sizes are powers of two, so datasheets often mean KiB.
+answer 22 | bit
+answer 22 | byte
+answer 10 | nibble | nybble
+answer 14 | word
+answer 6 | kilobyte | KB | kibibyte | KiB
+answer 4 | megabyte | MB | mebibyte | MiB
+answer 4 | double word | dword | long word
+answer 3 | halfword | half word
+answer 3 | gigabyte | GB
+answer 2 | quad word | qword
+answer 2 | baud | baud rate
+answer 2 | bits per second | bps

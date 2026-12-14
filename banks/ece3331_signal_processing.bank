@@ -1,0 +1,163 @@
+# ECE 3331B -- Introduction to Signal Processing (Year 3, Term B)
+#
+# Format and weights: see the header of ece2277_digital_logic.bank.
+
+course ECE3331 | Introduction to Signal Processing
+
+prompt sp-transforms | Name a transform used in signal processing.
+note The FFT is not a different transform: it's a fast algorithm for the DFT, O(N log N) instead of O(N^2).
+answer 24 | Fourier transform | FT | CTFT | continuous-time fourier transform
+answer 10 | DFT | discrete fourier transform
+answer 16 | FFT | fast fourier transform
+answer 12 | Laplace transform | laplace
+answer 12 | Z-transform | ztransform
+answer 6 | DTFT | discrete-time fourier transform
+answer 8 | Fourier series | FS
+answer 3 | wavelet transform | wavelet | DWT
+answer 2 | Hilbert transform | hilbert
+answer 3 | short-time Fourier transform | STFT | spectrogram
+answer 2 | discrete cosine transform | DCT
+answer 2 | bilinear transform | tustin | tustin transform
+
+prompt sp-filters | Name a type or structure of digital filter.
+note FIR filters are always stable and can have exactly linear phase; IIR filters reach a sharp response with far fewer coefficients.
+answer 22 | FIR | finite impulse response
+answer 20 | IIR | infinite impulse response
+answer 10 | moving average | moving average filter | boxcar filter
+answer 6 | Butterworth
+answer 4 | Chebyshev
+answer 2 | elliptic
+answer 3 | windowed-sinc | window method
+answer 3 | direct form I | direct form 1
+answer 2 | direct form II | direct form 2 | canonical form
+answer 2 | biquad | second-order sections | cascade form | SOS
+answer 1 | lattice filter | lattice
+answer 3 | comb filter
+answer 2 | matched filter
+answer 1 | Wiener filter
+
+prompt sp-sampling | Name a concept related to sampling.
+note Sample at more than twice the highest frequency present, or anything above fs/2 folds back and shows up as a lower frequency.
+answer 18 | Nyquist rate
+answer 10 | Nyquist frequency | folding frequency
+answer 20 | aliasing | alias
+answer 12 | sampling theorem | nyquist-shannon sampling theorem | shannon sampling theorem | nyquist theorem
+answer 10 | anti-aliasing filter | antialiasing filter | anti-alias filter
+answer 10 | quantization | quantisation | quantization error | quantization noise
+answer 5 | sample and hold
+answer 4 | zero-order hold | ZOH
+answer 4 | oversampling
+answer 2 | undersampling | bandpass sampling
+answer 3 | decimation | downsampling
+answer 3 | interpolation | upsampling
+answer 2 | reconstruction filter | reconstruction
+answer 5 | sampling frequency | sampling rate | fs
+answer 2 | sampling period | sampling interval | Ts
+
+prompt sp-windows | Name a window function.
+note The rectangular window has the narrowest main lobe but the highest side lobes (about -13 dB); Hamming's first side lobe is about -43 dB.
+answer 24 | Hamming
+answer 16 | Hann | hanning | von hann
+answer 16 | rectangular | boxcar | rectangle | uniform
+answer 12 | Blackman
+answer 8 | Kaiser | kaiser-bessel
+answer 6 | triangular | Bartlett
+answer 3 | flat top | flattop
+answer 3 | Gaussian
+answer 2 | Tukey | tapered cosine
+answer 2 | Blackman-Harris
+answer 1 | Dolph-Chebyshev | chebyshev window
+answer 1 | Welch
+
+prompt sp-fourier-props | Name a property of the Fourier transform.
+note Convolution in time is multiplication in frequency, and multiplication in time is convolution in frequency.
+answer 18 | linearity
+answer 12 | time shifting | time shift
+answer 8 | frequency shifting | modulation property | modulation
+answer 16 | convolution theorem | convolution property | convolution
+answer 10 | Parseval's theorem | parseval | parsevals relation | rayleigh energy theorem
+answer 8 | duality
+answer 6 | time scaling | scaling
+answer 4 | time reversal
+answer 5 | conjugate symmetry | hermitian symmetry | symmetry
+answer 4 | differentiation
+answer 2 | integration
+answer 3 | multiplication property | windowing property
+
+prompt sp-signal-types | Name a way to classify a signal.
+note A periodic signal with finite amplitude is a power signal, not an energy signal: its energy over all time is infinite.
+answer 14 | continuous-time | continuous | analog
+answer 14 | discrete-time | discrete
+answer 8 | digital
+answer 12 | periodic
+answer 6 | aperiodic | non-periodic | nonperiodic
+answer 5 | even
+answer 5 | odd
+answer 6 | deterministic
+answer 5 | random | stochastic
+answer 7 | energy signal | finite energy
+answer 6 | power signal
+answer 4 | causal
+answer 1 | non-causal | noncausal | anticausal
+
+prompt sp-z-domain | Name a z-transform or z-plane concept.
+note A causal discrete-time system is stable exactly when all its poles are inside the unit circle.
+answer 18 | region of convergence | ROC
+answer 14 | unit circle
+answer 12 | poles | pole
+answer 8 | zeros | zero
+answer 8 | pole-zero plot | pole-zero diagram
+answer 8 | system function | H(z) | transfer function
+answer 6 | inverse z-transform
+answer 4 | partial fraction expansion | partial fractions
+answer 6 | difference equation
+answer 5 | poles inside the unit circle | stability
+answer 3 | minimum phase
+answer 3 | linear phase
+answer 3 | impulse response | h[n]
+
+prompt sp-spectrum | Name a term used when analyzing a signal's spectrum.
+note Zero padding makes a DFT plot smoother but doesn't improve frequency resolution; only a longer record does.
+answer 16 | magnitude spectrum | magnitude
+answer 12 | phase spectrum | phase
+answer 12 | power spectral density | PSD
+answer 10 | bandwidth
+answer 8 | spectral leakage | leakage
+answer 8 | frequency resolution | bin width | resolution
+answer 8 | harmonics | harmonic
+answer 6 | fundamental frequency | fundamental
+answer 4 | spectrogram
+answer 4 | DC component | DC offset
+answer 3 | side lobes | sidelobe
+answer 2 | main lobe | mainlobe
+answer 3 | zero padding
+answer 1 | scalloping loss | picket fence effect | scalloping
+
+prompt sp-system-props | Name a property a discrete-time system can have.
+note An LTI system is completely described by its impulse response h[n]: the output is the input convolved with h[n].
+answer 18 | linear | linearity
+answer 16 | time-invariant | time invariance | shift-invariant
+answer 12 | causal | causality
+answer 12 | stable | BIBO stable | stability
+answer 6 | memoryless | static
+answer 4 | invertible | invertibility
+answer 4 | recursive
+answer 3 | non-recursive | nonrecursive
+answer 8 | LTI | linear time-invariant
+answer 2 | minimum phase
+answer 3 | linear phase
+
+prompt sp-convolution | Name a step or term in computing a convolution.
+note Linear convolution of lengths N and M gives N + M - 1 samples; an N-point circular convolution wraps anything past N back to the start.
+answer 10 | flip | time reversal | fold
+answer 10 | shift | slide
+answer 8 | multiply | multiply and add
+answer 6 | sum | summation | integrate
+answer 12 | impulse response
+answer 10 | convolution sum | discrete convolution
+answer 8 | convolution integral
+answer 6 | circular convolution
+answer 6 | linear convolution
+answer 3 | overlap-add
+answer 2 | overlap-save
+answer 4 | flip and slide | graphical convolution

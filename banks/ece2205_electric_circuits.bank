@@ -1,0 +1,156 @@
+# ECE 2205A -- Electric Circuits I (Year 2, Term A)
+#
+# Format and weights: see the header of ece2277_digital_logic.bank.
+
+course ECE2205 | Electric Circuits I
+
+prompt ci-laws | Name a law or theorem used to analyze DC circuits.
+note Thevenin and Norton equivalents are linked by R_Th = R_N and V_Th = I_N * R_N, which is exactly a source transformation.
+answer 26 | KVL | Kirchhoff's voltage law | kirchhoff voltage law
+answer 22 | KCL | Kirchhoff's current law | kirchhoff current law
+answer 18 | Ohm's law | ohm law
+answer 10 | Thevenin's theorem | thevenin | thevenin equivalent | thévenin
+answer 6 | Norton's theorem | norton | norton equivalent
+answer 8 | superposition | superposition theorem | superposition principle
+answer 4 | maximum power transfer theorem | maximum power transfer | max power transfer
+answer 3 | source transformation | source conversion
+answer 4 | voltage divider rule | voltage divider | voltage division
+answer 3 | current divider rule | current divider | current division
+answer 2 | wye-delta transformation | delta-wye transformation | star-delta | y-delta | delta wye
+answer 1 | Millman's theorem | millman
+answer 1 | Tellegen's theorem | tellegen
+answer 1 | reciprocity theorem | reciprocity
+answer 1 | substitution theorem
+
+prompt ci-analysis | Name a systematic method for analyzing a circuit.
+note A supernode wraps a voltage source between two non-reference nodes; a supermesh wraps a current source shared by two meshes.
+answer 26 | nodal analysis | node voltage method | nodal | node analysis | node-voltage analysis
+answer 22 | mesh analysis | mesh current method | mesh | loop analysis | mesh-current analysis
+answer 8 | supernode | super node
+answer 7 | supermesh | super mesh
+answer 4 | modified nodal analysis | MNA
+answer 6 | source transformation | source conversion
+answer 8 | superposition
+answer 5 | Thevenin or Norton equivalent | thevenin equivalent | norton equivalent | thevenin | norton
+answer 6 | series-parallel reduction | equivalent resistance | series and parallel combination
+answer 3 | circuit simulation | SPICE | LTspice | simulation
+answer 1 | cutset analysis | graph theory | tree and cotree
+
+prompt ci-elements | Name a circuit element or source.
+note Dependent sources come in four kinds: VCVS, VCCS, CCVS and CCCS, each set by a voltage or current elsewhere in the circuit.
+answer 24 | resistor
+answer 18 | capacitor
+answer 14 | inductor | coil
+answer 8 | independent voltage source | voltage source | battery | dc source
+answer 5 | independent current source | current source
+answer 6 | dependent source | controlled source | VCVS | VCCS | CCVS | CCCS
+answer 8 | op amp | operational amplifier | opamp
+answer 5 | diode
+answer 4 | transistor | BJT | MOSFET
+answer 2 | transformer
+answer 2 | switch
+answer 2 | potentiometer | pot | variable resistor | rheostat
+answer 1 | fuse
+
+prompt ci-units | Name an SI unit used in circuit analysis.
+note One farad is one coulomb per volt, one henry is one volt-second per ampere, and one siemens (once called a mho) is 1/Ω.
+answer 20 | ohm | ohms | Ω
+answer 18 | volt | volts | V
+answer 16 | ampere | amp | amps | A
+answer 12 | watt | watts | W
+answer 10 | farad | farads | F
+answer 8 | henry | henries | henrys | H
+answer 5 | coulomb | coulombs | C
+answer 4 | joule | joules | J
+answer 3 | siemens | mho
+answer 2 | hertz | Hz
+answer 1 | second | seconds | sec
+answer 1 | weber | Wb
+
+prompt ci-transients | Name a quantity or term from RC and RL transient analysis.
+note After one time constant a charging capacitor reaches about 63.2% of its final voltage; after five it's within 1%.
+answer 28 | time constant | tau | τ
+answer 10 | natural response | source-free response
+answer 10 | step response
+answer 6 | forced response | particular response
+answer 6 | transient response | transient
+answer 4 | complete response | total response
+answer 8 | initial condition | initial value | initial voltage | initial current
+answer 8 | final value | steady-state value
+answer 5 | exponential decay | exponential
+answer 4 | charging | capacitor charging
+answer 3 | discharging | discharge
+answer 2 | five time constants | 5 time constants | 5 tau
+answer 2 | continuity of capacitor voltage | capacitor voltage cannot change instantly | continuity
+
+prompt ci-power | Name a quantity related to power or energy in circuits.
+note Passive sign convention: if current enters a component's + terminal, p = vi is the power it absorbs.
+answer 20 | power | electrical power
+answer 12 | energy
+answer 8 | power dissipation | dissipated power
+answer 6 | instantaneous power
+answer 8 | maximum power transfer
+answer 6 | efficiency
+answer 5 | Joule heating | resistive heating | I2R loss | ohmic heating
+answer 6 | stored energy | energy stored in a capacitor | energy stored in an inductor
+answer 6 | passive sign convention | sign convention
+answer 5 | power absorbed | absorbed power
+answer 4 | power delivered | power supplied | delivered power
+answer 2 | kilowatt-hour | kwh
+
+prompt ci-opamp | Name an op-amp circuit configuration.
+note With negative feedback, an ideal op amp draws no input current and holds V+ = V-; every configuration follows from those two rules.
+answer 24 | inverting amplifier | inverting
+answer 18 | non-inverting amplifier | noninverting amplifier | non-inverting
+answer 12 | voltage follower | buffer | unity-gain buffer
+answer 10 | summing amplifier | summer | inverting summer | adder
+answer 8 | difference amplifier | differential amplifier | subtractor
+answer 8 | integrator
+answer 5 | differentiator
+answer 5 | comparator
+answer 3 | instrumentation amplifier | in-amp
+answer 2 | Schmitt trigger
+answer 1 | transimpedance amplifier | current to voltage converter | TIA
+answer 2 | active filter | sallen-key | active low-pass filter
+
+prompt ci-ideal-opamp | Name a property of the ideal op amp.
+note A real op amp's open-loop gain is huge (often 10^5 or more) but finite and falls with frequency; "infinite" is the model.
+answer 24 | infinite open-loop gain | infinite gain
+answer 20 | infinite input impedance | infinite input resistance
+answer 16 | zero output impedance | zero output resistance
+answer 10 | zero input current | no input current
+answer 10 | virtual short | virtual ground | equal input voltages
+answer 8 | infinite bandwidth
+answer 4 | infinite CMRR | infinite common mode rejection
+answer 3 | zero offset voltage | no offset
+answer 3 | infinite slew rate
+answer 2 | no noise | zero noise
+
+prompt ci-instruments | Name a lab instrument for measuring or driving a circuit.
+note A voltmeter goes in parallel and should have a very high resistance; an ammeter goes in series and should have a very low one.
+answer 28 | digital multimeter | multimeter | DMM
+answer 26 | oscilloscope | scope | CRO
+answer 14 | function generator | signal generator | waveform generator
+answer 12 | power supply | DC power supply | bench supply
+answer 5 | ammeter
+answer 5 | voltmeter
+answer 3 | ohmmeter
+answer 2 | LCR meter | impedance meter
+answer 2 | spectrum analyzer
+answer 2 | logic analyzer
+answer 1 | wattmeter
+
+prompt ci-color-code | Name a color in the resistor color code.
+note Black 0, brown 1, red 2, orange 3, yellow 4, green 5, blue 6, violet 7, grey 8, white 9; gold is ±5% and silver ±10%.
+answer 10 | black
+answer 12 | brown
+answer 14 | red
+answer 8 | orange
+answer 6 | yellow
+answer 8 | green
+answer 6 | blue
+answer 5 | violet | purple
+answer 3 | grey | gray
+answer 3 | white
+answer 14 | gold
+answer 8 | silver

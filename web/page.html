@@ -1,0 +1,389 @@
+<title>Noise Floor</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Pilot an ROV down a data cable: rarer and more exact answers take you deeper, toward the noise floor. A daily quiz and exam prep for Electrical Engineering.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&family=IBM+Plex+Sans:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: an instrument console over a night sea. The ocean canvas fills
+   the window and is drawn like a vector oscilloscope display: glowing line
+   art on dark water. A HUD with a live scope trace rides the top, a
+   compact card floats over the water and an input dock sits at the bottom.
+   One deliberate night look in light and dark mode. */
+:root {
+  --panel: rgba(3, 18, 17, 0.86);
+  --edge: #1f5248;
+  --ink: #e2fff1;
+  --muted: #86b3a5;
+  --phos: #78ffb4;           /* phosphor green: the instruments, the scope, primary actions */
+  --cyan: #69e2ff;           /* depth */
+  --amber: #ffb547;          /* your ROV and your points */
+  --bad: #ff6b6b;
+  --glow: 0 0 12px rgba(120, 255, 180, 0.35);
+  --term: "VT323", "Courier New", monospace;
+  --read: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body {
+  margin: 0; overflow: hidden;
+  background: #030f0e; color: var(--ink);
+  font: 400 1rem/1.5 var(--mono);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+#ocean { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
+.vignette { position: fixed; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.45) 100%); }
+.layer { position: fixed; z-index: 3; }
+
+.panel {
+  background: var(--panel); border: 1px solid var(--edge); border-radius: 12px;
+  box-shadow: inset 0 0 0 1px rgba(120, 255, 180, 0.06), 0 10px 30px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+.btn {
+  font: 400 1.35rem/1 var(--term); letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 12px 20px; border-radius: 8px; border: 1px solid var(--phos); background: var(--phos); color: #032015;
+  box-shadow: var(--glow); cursor: pointer;
+}
+.btn:active { transform: translateY(1px); }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--edge); box-shadow: none; }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn:focus-visible, input:focus-visible, select:focus-visible, .tab:focus-visible, .icon-btn:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--cyan); outline-offset: 2px;
+}
+.eyebrow { font: 400 1rem var(--term); letter-spacing: 0.1em; text-transform: uppercase; color: var(--phos); margin: 0; }
+.muted { color: var(--muted); }
+p { margin: 0; }
+
+/* HUD */
+#hud {
+  top: calc(10px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%);
+  width: min(760px, calc(100% - 2 * max(16px, env(safe-area-inset-left, 0px))));
+  display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: stretch;
+}
+.hud-box { padding: 6px 12px; min-width: 7.5em; }
+.hud-label { display: block; font: 400 0.95rem/1 var(--term); letter-spacing: 0.12em; color: var(--muted); text-transform: uppercase; }
+.hud-value { display: block; font: 400 2rem/1 var(--term); font-variant-numeric: tabular-nums; }
+#hud-depth { color: var(--cyan); text-shadow: 0 0 10px rgba(105, 226, 255, 0.45); }
+#hud-score { color: var(--amber); text-shadow: 0 0 10px rgba(255, 181, 71, 0.4); text-align: right; }
+.hud-box.right { text-align: right; }
+#hud-zone { display: block; font: 400 0.95rem/1 var(--term); color: var(--cyan); letter-spacing: 0.08em; }
+.scope-box { padding: 6px 10px; display: grid; gap: 4px; min-width: 0; }
+#scope { width: 100%; height: 40px; display: block; }
+.scope-row { display: flex; justify-content: space-between; gap: 8px; font: 400 0.95rem/1 var(--term); color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+#snr { color: var(--phos); }
+#pips { display: flex; gap: 3px; }
+.pip { width: 12px; height: 6px; border-radius: 3px; background: #123630; }
+.pip.now { background: #2f6e60; box-shadow: 0 0 6px rgba(120, 255, 180, 0.6); }
+.pip.p0 { background: #3a4a47; }
+.pip.p1 { background: var(--cyan); }
+.pip.p2 { background: var(--phos); }
+.pip.p3 { background: var(--amber); }
+.icon-btn {
+  position: fixed; z-index: 4; bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  height: 40px; min-width: 40px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 10px; cursor: pointer;
+  background: var(--panel); border: 1px solid var(--edge); border-radius: 10px; color: var(--ink);
+  font: 400 1.1rem var(--term); letter-spacing: 0.08em; text-transform: uppercase;
+}
+#mute { right: max(16px, env(safe-area-inset-right, 0px)); }
+#restart { left: max(16px, env(safe-area-inset-left, 0px)); }
+#restart.arm { border-color: var(--amber); color: var(--amber); }
+.icon-btn svg { width: 18px; height: 18px; }
+
+/* home */
+#home { inset: 0; display: grid; grid-template-rows: 1fr auto; padding-block: calc(20px + env(safe-area-inset-top, 0px)) calc(64px + env(safe-area-inset-bottom, 0px)); padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); overflow-y: auto; }
+.title-block { text-align: center; align-self: start; padding-top: 3vh; display: grid; gap: 6px; justify-items: center; }
+.logo {
+  margin: 0; font: 400 clamp(3.6rem, 15vw, 7.5rem)/0.85 var(--term); letter-spacing: 0.06em; color: var(--phos);
+  text-shadow: 0 0 18px rgba(120, 255, 180, 0.55), 0 0 2px rgba(120, 255, 180, 0.9);
+}
+.tagline { font: 400 clamp(1.1rem, 4vw, 1.5rem) var(--term); letter-spacing: 0.24em; color: #ffd9a0; text-transform: uppercase; text-shadow: 0 0 10px rgba(255, 181, 71, 0.45); }
+.subline { font: 400 0.82rem var(--mono); color: #c9b7e6; }
+.console { width: min(620px, 100%); justify-self: center; padding: 16px; display: grid; gap: 14px; }
+.tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 4px; background: rgba(0, 0, 0, 0.3); border-radius: 10px; }
+.tab {
+  font: 400 1.1rem var(--term); letter-spacing: 0.06em; text-transform: uppercase; padding: 8px 6px; cursor: pointer;
+  background: transparent; color: var(--muted); border: 0; border-radius: 7px;
+}
+.tab[aria-selected="true"] { color: #032015; background: var(--phos); box-shadow: var(--glow); }
+#mode-blurb { font-size: 0.88rem; }
+.field-row { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: end; }
+label.field { display: grid; gap: 4px; font: 400 1rem var(--term); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); min-width: 0; }
+input[type="text"], select {
+  font: 400 1rem var(--mono); color: var(--ink); background: rgba(0, 10, 9, 0.75); border: 1px solid var(--edge);
+  padding: 10px 11px; width: 100%; min-width: 0; border-radius: 8px;
+}
+.check { display: flex; gap: 8px; align-items: center; font: 400 1rem var(--term); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding-bottom: 8px; }
+.check input { accent-color: var(--phos); width: 18px; height: 18px; margin: 0; }
+.big-btn { width: 100%; font-size: 1.7rem; padding: 14px; }
+.note-line { font-size: 0.82rem; color: var(--muted); }
+details { font-size: 0.85rem; }
+summary { cursor: pointer; font: 400 1rem var(--term); letter-spacing: 0.08em; text-transform: uppercase; color: var(--cyan); }
+.key { width: 100%; border-collapse: collapse; margin-top: 8px; font: 400 0.8rem var(--mono); font-variant-numeric: tabular-nums; }
+.key th, .key td { padding: 3px 6px 3px 0; border-bottom: 1px dashed var(--edge); text-align: right; }
+.key th:first-child, .key td:first-child { text-align: left; }
+.key th { color: var(--muted); font-weight: 500; }
+.lines { display: grid; gap: 6px; }
+.line { padding: 8px 10px; border: 1px solid var(--edge); border-radius: 8px; overflow-x: auto; background: rgba(0, 10, 9, 0.6); }
+.line code { font: 500 0.95rem var(--mono); white-space: pre; }
+
+/* question card */
+.card {
+  left: 50%; transform: translateX(-50%);
+  top: calc(100px + env(safe-area-inset-top, 0px));
+  width: min(600px, calc(100% - 2 * max(16px, env(safe-area-inset-left, 0px))));
+  padding: 16px 18px; display: grid; gap: 8px;
+  max-height: calc(100% - 210px); overflow-y: auto;
+}
+#result, #final { max-height: calc(100% - 150px); }
+.prompt { font: 600 clamp(1.2rem, 4.4vw, 1.6rem)/1.3 var(--read); margin: 0; text-wrap: balance; }
+.hint { font: 400 1rem var(--term); letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; }
+/* Unit prefixes are case-sensitive (m vs M), so this hint keeps its case. */
+#card-hint { text-transform: none; font: 500 0.82rem var(--mono); letter-spacing: 0.02em; color: var(--cyan); }
+.player { font: 400 1.3rem var(--term); color: var(--amber); letter-spacing: 0.1em; text-transform: uppercase; }
+
+/* dock */
+#dock {
+  left: 50%; transform: translateX(-50%); bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  width: min(600px, calc(100% - 2 * max(16px, env(safe-area-inset-left, 0px)) - 120px));
+  display: grid; gap: 6px; margin: 0;
+}
+.dock-row { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; }
+.ring { grid-column: 1; width: 52px; height: 52px; position: relative; }
+.ring svg { width: 52px; height: 52px; transform: rotate(-90deg); }
+.ring circle { fill: rgba(0, 12, 11, 0.9); stroke-width: 4; }
+.ring .track { stroke: #133b34; }
+.ring .bar { stroke: var(--phos); transition: stroke 0.2s; filter: drop-shadow(0 0 3px rgba(120, 255, 180, 0.7)); }
+.ring.low .bar { stroke: var(--bad); }
+.ring span { position: absolute; inset: 0; display: grid; place-items: center; font: 400 1.5rem var(--term); color: var(--phos); }
+.ring.low span { color: var(--bad); }
+#answer { grid-column: 2; font: 400 1.1rem var(--mono); padding: 13px 12px; background: rgba(0, 12, 11, 0.94); border-radius: 10px; }
+#answer.good { border-color: var(--phos); box-shadow: var(--glow); }
+#answer.bad { border-color: var(--bad); }
+#dive { grid-column: 3; background: var(--amber); border-color: var(--amber); color: #2a1800; box-shadow: 0 0 12px rgba(255, 181, 71, 0.35); }
+#feedback { min-height: 1.4em; font: 400 0.85rem var(--mono); text-shadow: 0 1px 2px #000; }
+#feedback.bad { color: var(--bad); }
+#feedback.warn { color: var(--amber); }
+#feedback.good { color: var(--phos); }
+#pass { font-size: 1rem; padding: 4px 10px; }
+.dock-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+/* result card */
+.result-rows { display: grid; gap: 6px; }
+.rrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 10px; padding: 8px 10px; border: 1px solid var(--edge); border-radius: 8px; background: rgba(0, 10, 9, 0.6); }
+.rrow .who { font: 400 1rem var(--term); color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; grid-column: 1 / -1; }
+.rrow .what { font: 600 1.05rem var(--read); min-width: 0; overflow-wrap: anywhere; }
+.rrow .what small { display: block; font: 400 0.8rem var(--mono); color: var(--muted); }
+.rrow .pts { font: 400 2rem/1 var(--term); color: var(--amber); text-align: right; align-self: center; }
+.rrow .pts small { display: block; font: 400 1rem var(--term); color: var(--cyan); }
+.rrow.miss .pts { color: var(--muted); }
+.answers { list-style: none; margin: 0; padding: 0; font-variant-numeric: tabular-nums; }
+.answers li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; padding: 4px 0; border-bottom: 1px dashed var(--edge); font-size: 0.88rem; }
+.answers li span:nth-child(n+2) { color: var(--muted); white-space: nowrap; }
+.answers li.picked span:first-child { color: var(--amber); }
+.answers li.rest { grid-template-columns: 1fr; color: var(--muted); }
+.big-answer { font: 400 2.4rem/1 var(--term); color: var(--cyan); }
+.working { font: 400 0.85rem/1.55 var(--mono); background: rgba(0, 10, 9, 0.6); border: 1px solid var(--edge); border-radius: 8px; padding: 8px 10px; overflow-wrap: anywhere; }
+.note { font-size: 0.88rem; border-left: 3px solid var(--phos); padding-left: 10px; }
+.sec-label { font: 400 1rem var(--term); letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; }
+
+/* final */
+.final-depth { font: 400 clamp(3.4rem, 13vw, 5rem)/0.9 var(--term); color: var(--cyan); text-shadow: 0 0 16px rgba(105, 226, 255, 0.5); }
+.landmarks { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; font-size: 0.85rem; }
+.landmarks li { display: grid; grid-template-columns: 5.5em 1fr; gap: 8px; }
+.landmarks li span:first-child { color: var(--cyan); text-align: right; }
+
+/* leaderboard */
+.board-tabs { grid-template-columns: repeat(2, 1fr); }
+.lb { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.lb li { display: grid; grid-template-columns: 2.2em 28px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 10px; border: 1px solid var(--edge); border-radius: 8px; background: rgba(0, 10, 9, 0.6); }
+.lb li.me { border-color: var(--amber); box-shadow: 0 0 10px rgba(255, 181, 71, 0.25); }
+.lb .rank { font: 400 1.6rem/1 var(--term); color: var(--muted); text-align: center; }
+.lb li:nth-child(1) .rank { color: var(--amber); }
+.lb img { width: 28px; height: 28px; border-radius: 50%; }
+.lb .who { min-width: 0; display: grid; }
+.lb .who b { font: 600 1rem var(--read); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lb .who small { font: 400 0.78rem var(--mono); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lb .depth { font: 400 1.6rem/1 var(--term); color: var(--cyan); text-align: right; font-variant-numeric: tabular-nums; }
+.lb .depth small { display: block; font: 400 0.95rem var(--term); color: var(--amber); }
+.nick-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: end; }
+.board-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+
+#skip-hint {
+  z-index: 4; left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  font: 400 1.05rem var(--term); letter-spacing: 0.14em; color: var(--muted); padding: 4px 14px; text-transform: uppercase;
+}
+.status { left: 50%; top: 45%; transform: translate(-50%, -50%); padding: 12px 16px; font: 400 1.3rem var(--term); letter-spacing: 0.1em; }
+.status.error { color: var(--bad); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .card:not([hidden]), #dock:not([hidden]) { animation: pop 0.25s ease-out; }
+  @keyframes pop { from { opacity: 0; translate: 0 6px; } to { opacity: 1; translate: 0 0; } }
+  #answer.bad { animation: shake 0.32s ease-in-out; }
+  @keyframes shake { 0%, 100% { translate: 0; } 25% { translate: -8px; } 50% { translate: 7px; } 75% { translate: -4px; } }
+}
+@media (max-width: 520px) {
+  #hud { grid-template-columns: auto auto; }
+  .scope-box { grid-column: 1 / -1; grid-row: 2; }
+  .hud-box { min-width: 0; padding: 5px 9px; }
+  .hud-value { font-size: 1.6rem; }
+  .card { top: calc(150px + env(safe-area-inset-top, 0px)); max-height: calc(100% - 250px); }
+  #dock { width: calc(100% - 2 * max(16px, env(safe-area-inset-left, 0px))); bottom: calc(60px + env(safe-area-inset-bottom, 0px)); }
+}
+</style>
+
+<canvas id="ocean" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+
+<header id="hud" class="layer" hidden>
+  <div class="hud-box panel"><span class="hud-label">Depth</span><span class="hud-value" id="hud-depth" aria-live="polite">0 m</span><span id="hud-zone">Sunlight</span></div>
+  <div class="scope-box panel">
+    <canvas id="scope" aria-hidden="true"></canvas>
+    <div class="scope-row"><span id="pips-label"></span><span>SNR <span id="snr">40 dB</span></span></div>
+    <div id="pips"></div>
+  </div>
+  <div class="hud-box panel right"><span class="hud-label" id="hud-who">Score</span><span class="hud-value" id="hud-score">0</span></div>
+</header>
+
+<button type="button" class="icon-btn" id="mute" aria-label="Turn sound off" title="Sound">
+  <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z"/><path id="mute-waves" d="M11 5h1v6h-1zM13 3h1v10h-1z"/><path id="mute-x" d="M11 6l1-1 1.5 1.5L15 5l1 1-1.5 1.5L16 9l-1 1-1.5-1.5L12 10l-1-1 1.5-1.5z"/></svg>
+</button>
+<button type="button" class="icon-btn" id="restart" hidden>↺ <span id="restart-label">Restart</span></button>
+
+<p class="layer status panel" id="loading">Powering up the ROV…</p>
+<p class="layer status panel error" id="engine-error" hidden></p>
+
+<!-- Start -->
+<section class="layer" id="home" hidden>
+  <div class="title-block">
+    <h1 class="logo">NOISE FLOOR</h1>
+    <p class="tagline">Dive below the noise</p>
+    <p class="subline">pilot the ROV down its cable · rarer and more exact answers go deeper</p>
+  </div>
+  <div class="console panel">
+    <div class="tabs" role="tablist" aria-label="Mode">
+      <button type="button" class="tab" role="tab" id="mode-daily" aria-selected="true">Daily</button>
+      <button type="button" class="tab" role="tab" id="mode-course" aria-selected="false">Course</button>
+      <button type="button" class="tab" role="tab" id="mode-exam" aria-selected="false">Precision</button>
+    </div>
+    <p id="mode-blurb"></p>
+    <div id="played" class="lines" hidden></div>
+    <label class="field" for="course" id="course-field" hidden>Course
+      <select id="course"></select>
+    </label>
+    <div class="field-row">
+      <label class="field" for="players">Pilots
+        <input type="text" id="players" placeholder="You" autocomplete="off">
+      </label>
+      <label class="check" for="timed"><input type="checkbox" id="timed" checked> <span id="timed-label">Air timer</span></label>
+    </div>
+    <p class="note-line" id="start-note" hidden></p>
+    <button class="btn big-btn" type="button" id="start">▼ Dive ▼</button>
+    <button class="btn ghost" type="button" id="board-open">Leaderboard</button>
+    <details>
+      <summary>How deep does an answer take you?</summary>
+      <table class="key" id="key-rarity">
+        <thead><tr><th>Pilots who say it</th><th>Points</th><th>Depth</th></tr></thead>
+        <tbody><tr><td>50%</td><td>10</td><td>156 m</td></tr><tr><td>25%</td><td>20</td><td>312 m</td></tr><tr><td>6%</td><td>41</td><td>640 m</td></tr><tr><td>1%</td><td>66</td><td>1,031 m</td></tr><tr><td>0.1%</td><td>100</td><td>1,562 m</td></tr></tbody>
+      </table>
+      <table class="key" id="key-exam" hidden>
+        <thead><tr><th>Your answer is off by</th><th>Points</th><th>Depth</th></tr></thead>
+        <tbody><tr><td>0.1% or less</td><td>100</td><td>1,562 m</td></tr><tr><td>1%</td><td>67</td><td>1,047 m</td></tr><tr><td>10%</td><td>33</td><td>516 m</td></tr><tr><td>25%</td><td>20</td><td>312 m</td></tr><tr><td>more than 25%</td><td>0</td><td>0 m</td></tr></tbody>
+      </table>
+      <p class="muted" style="margin-top:8px">The scope at the top shows your signal fading into the noise as you dive: about 40 dB of SNR at the surface, 0 dB at the bottom of the Challenger Deep. Answer counts stay in this browser. The game logic is C++ compiled to WebAssembly.</p>
+    </details>
+  </div>
+</section>
+
+<!-- Pass the device -->
+<section class="layer card panel" id="handoff" hidden>
+  <p class="eyebrow" id="handoff-progress"></p>
+  <p class="prompt" id="handoff-title"></p>
+  <p class="muted">Hand over the controls. The question and the air timer start when you press the button.</p>
+  <button class="btn" type="button" id="handoff-go"></button>
+</section>
+
+<!-- Question -->
+<section class="layer card panel" id="card" hidden>
+  <p class="eyebrow"><span id="card-progress"></span> · <span id="card-course"></span></p>
+  <p class="player" id="card-player" hidden></p>
+  <p class="prompt" id="card-prompt"></p>
+  <p class="hint" id="card-hint"></p>
+</section>
+
+<form class="layer" id="dock" autocomplete="off" hidden>
+  <p id="feedback" aria-live="polite"></p>
+  <div class="dock-row">
+    <div class="ring" id="ring" aria-hidden="true">
+      <svg viewBox="0 0 52 52"><circle class="track" cx="26" cy="26" r="22"/><circle class="bar" id="ring-bar" cx="26" cy="26" r="22" stroke-dasharray="138.2" stroke-dashoffset="0"/></svg>
+      <span id="ring-text"></span>
+    </div>
+    <input type="text" id="answer" aria-label="Your answer" placeholder="type one answer…" autocapitalize="off" spellcheck="false" class="panel">
+    <button class="btn" type="submit" id="dive">Dive</button>
+  </div>
+  <div class="dock-foot"><span class="hint" id="air-text"></span><button class="btn ghost" type="button" id="pass">Pass</button></div>
+</form>
+
+<!-- After the dive -->
+<section class="layer card panel" id="result" hidden>
+  <p class="eyebrow"><span id="result-progress"></span> · <span id="result-course"></span></p>
+  <p class="prompt" id="result-prompt" style="font-size:1.1rem"></p>
+  <div class="result-rows" id="result-rows"></div>
+  <div id="result-rarity" class="result-rows">
+    <span class="sec-label">Where each answer would have taken you</span>
+    <ul class="answers" id="result-answers"></ul>
+  </div>
+  <div id="result-exam" class="result-rows" hidden>
+    <span class="sec-label">Answer</span>
+    <p class="big-answer" id="exam-answer"></p>
+    <p class="working" id="exam-working"></p>
+  </div>
+  <p class="note" id="result-note"></p>
+  <button class="btn" type="button" id="next"></button>
+</section>
+
+<!-- End of the dive -->
+<section class="layer card panel" id="final" hidden>
+  <p class="eyebrow" id="final-eyebrow"></p>
+  <p class="hint" id="final-zone"></p>
+  <p class="final-depth" id="final-depth"></p>
+  <p id="final-title"></p>
+  <div class="lines" id="final-lines"></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <button class="btn" type="button" id="copy">Copy results</button>
+    <button class="btn ghost" type="button" id="final-board">Leaderboard</button>
+    <button class="btn ghost" type="button" id="home-btn">Surface</button>
+  </div>
+  <p class="muted" id="post-status" aria-live="polite"></p>
+  <p class="muted" id="copy-status" aria-live="polite"></p>
+  <div id="final-landmarks-wrap" class="result-rows">
+    <span class="sec-label">On the way down</span>
+    <ul class="landmarks" id="final-landmarks"></ul>
+  </div>
+</section>
+
+<!-- Leaderboard -->
+<section class="layer card panel" id="board" hidden>
+  <p class="eyebrow">Leaderboard</p>
+  <div class="tabs board-tabs" role="tablist" aria-label="Leaderboard">
+    <button type="button" class="tab" role="tab" id="board-today" aria-selected="true">Today</button>
+    <button type="button" class="tab" role="tab" id="board-all" aria-selected="false">All time</button>
+  </div>
+  <p class="muted" id="board-sub"></p>
+  <ol class="lb" id="board-list"></ol>
+  <p class="muted" id="board-empty" hidden></p>
+  <div class="nick-row" id="nick-row" hidden>
+    <label class="field" for="nick">Pilot name (optional, shown if your account name isn't)
+      <input type="text" id="nick" maxlength="24" autocomplete="off" placeholder="e.g. Arya">
+    </label>
+    <button class="btn ghost" type="button" id="nick-save">Save</button>
+  </div>
+  <div class="board-btns"><button class="btn" type="button" id="board-close">Back</button></div>
+</section>
+
+<p class="layer panel" id="skip-hint" hidden>Tap to skip</p>
